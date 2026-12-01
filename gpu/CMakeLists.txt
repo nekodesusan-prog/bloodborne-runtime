@@ -439,10 +439,14 @@ add_executable(thd-poll-pacing-test EXCLUDE_FROM_ALL ../tests/test_thd_poll_paci
 target_compile_options(thd-poll-pacing-test PRIVATE -UNDEBUG -Wall -Wextra -Werror)
 target_include_directories(thd-poll-pacing-test PRIVATE ..)
 target_link_libraries(thd-poll-pacing-test PRIVATE Threads::Threads)
+# iOS: no nlohmann_json (the online module is not built there), so the target it needs is never
+# made and CMake's generate step fails on the link.
+if (NOT CMAKE_SYSTEM_NAME STREQUAL "iOS")
 add_executable(thd-sign-in-check-test EXCLUDE_FROM_ALL ../tests/test_thd_sign_in_check.cpp)
 target_compile_options(thd-sign-in-check-test PRIVATE -UNDEBUG -Wall -Wextra -Werror)
 target_include_directories(thd-sign-in-check-test PRIVATE .. ${CMAKE_SOURCE_DIR}/gpu/bbnet20/vendor/nlohmann ${nlohmann_json_SOURCE_DIR}/include)
 target_link_libraries(thd-sign-in-check-test PRIVATE nlohmann_json::nlohmann_json)
+endif()
 add_executable(thd-signal-admit-test EXCLUDE_FROM_ALL ../tests/test_thd_signal_admit.cpp)
 target_compile_options(thd-signal-admit-test PRIVATE -UNDEBUG -Wall -Wextra -Werror)
 target_include_directories(thd-signal-admit-test PRIVATE ..)
